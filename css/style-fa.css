@@ -18,3 +18,47 @@ html[lang="fa"] .preserve-english-ltr{direction:ltr!important;unicode-bidi:isola
 
 
 html[lang="fa"] body,html[lang="fa"] .nav-more>summary,html[lang="fa"] .meta,html[lang="fa"] .courses-intro-content h3{font-family:'Vazir','Vazirmatn',Tahoma,Arial,sans-serif!important}
+
+/* Keep the Farsi header language control identical to the English NOVA pill.
+   Overrides legacy inline switcher styles in index-fa.html without editing HTML. */
+html[lang="fa"] .site-header .language-switcher {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: max-content;
+  margin: 0;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 100px;
+  background: rgba(255,255,255,.025);
+  direction: ltr;
+}
+html[lang="fa"] .site-header .language-flag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #aab1c9;
+  font: 700 10px/1 var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+}
+html[lang="fa"] .site-header .language-flag span {
+  font: inherit;
+  letter-spacing: normal;
+}
+html[lang="fa"] .site-header .language-flag.active {
+  background: #fff;
+  color: #0b0e16;
+}
+html[lang="fa"] .site-header .language-flag:not(.active):hover {
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
