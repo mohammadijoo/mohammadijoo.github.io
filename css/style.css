@@ -1,9 +1,9 @@
 /* NOVA / Complete visual redesign for the original Mohammadijoo portfolio.
    Content remains in the original HTML; this stylesheet changes presentation only. */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#080a12;--bg2:#0c1121;--panel:#11192b;--panel2:#171f34;--border:rgba(183,207,253,.13);--line:rgba(202,217,255,.19);--text:#f5f6fc;--muted:#a2aecb;--accent:#a68cff;--accent2:#67e8df;--warm:#ffb89b;--radius:24px;--shadow:0 34px 100px rgba(0,0,0,.28);--mono:'Space Grotesk',sans-serif}
+:root{--header-height:78px;color-scheme:dark;--bg:#080a12;--bg2:#0c1121;--panel:#11192b;--panel2:#171f34;--border:rgba(183,207,253,.13);--line:rgba(202,217,255,.19);--text:#f5f6fc;--muted:#a2aecb;--accent:#a68cff;--accent2:#67e8df;--warm:#ffb89b;--radius:24px;--shadow:0 34px 100px rgba(0,0,0,.28);--mono:'Space Grotesk',sans-serif}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:116px;background:#080a12}
+html{scroll-behavior:smooth;scroll-padding-top:var(--header-height);background:#080a12}
 body{margin:0;overflow-x:hidden;color:var(--text);font:400 16px/1.7 'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg)}
 html[lang="fa"] body{font-family:'Vazirmatn',Tahoma,system-ui,sans-serif}
 a{color:inherit;text-decoration:none} img{display:block;max-width:100%}button,input{font:inherit}button{cursor:pointer}
@@ -19,7 +19,7 @@ body.nova .sidebar>.profile{display:none!important}
 body.nova .sidebar>.side-nav{display:none!important}
 body.nova .sidebar>.sidebar-footer{display:none!important}
 body.nova .content,body.nova main.content{width:100%!important;max-width:none!important;margin:0!important;margin-inline:0!important;padding:0!important;min-width:0;background:none!important;display:block!important}
-body.nova .site-header{height:78px;position:fixed;inset-inline:0;top:0;z-index:90;padding:0 clamp(20px,4vw,68px);display:flex;gap:28px;align-items:center;justify-content:space-between;background:rgba(8,10,18,.83);border-bottom:1px solid rgba(196,212,248,.09);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
+body.nova .site-header{height:var(--header-height);position:fixed;inset-inline:0;top:0;z-index:90;padding:0 clamp(20px,4vw,68px);display:flex;gap:28px;align-items:center;justify-content:space-between;background:rgba(8,10,18,.83);border-bottom:1px solid rgba(196,212,248,.09);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px)}
 .site-brand{flex:none;font-family:var(--mono);font-size:26px;letter-spacing:-.11em;font-weight:700;color:#fff;line-height:1;position:relative}
 .site-brand .brand-dot{color:var(--accent2);margin-inline-start:3px}
 .site-brand small{font-size:9px;letter-spacing:.27em;display:block;margin-top:8px;color:var(--muted);font-weight:600;text-transform:uppercase}
@@ -44,7 +44,7 @@ html[lang="fa"] .site-header .side-nav>.nav-link{font-family:'Vazirmatn',Tahoma,
 .header-cta:hover{background:#c3b1ff}
 .mobile-nav-toggle{display:none;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;border-radius:11px;padding:8px 12px}
 /* Wide page + decorative section numbering */
-body.nova main.content>.section{position:relative;min-height:0!important;scroll-margin-top:75px;width:100%!important;max-width:none!important;padding:clamp(74px,9vw,142px) max(5vw,calc((100vw - 1440px)/2))!important;display:block!important;border-bottom:1px solid rgba(200,220,255,.075)}
+body.nova main.content>.section{position:relative;min-height:0!important;scroll-margin-top:0;width:100%!important;max-width:none!important;padding:clamp(74px,9vw,142px) max(5vw,calc((100vw - 1440px)/2))!important;display:block!important;border-bottom:1px solid rgba(200,220,255,.075)}
 body.nova main.content>.section:nth-of-type(2n){background:rgba(255,255,255,.014)}
 body.nova main.content>.section>.section-heading{max-width:1440px;margin:0 auto clamp(40px,5vw,70px);padding:0;display:flex;align-items:end;justify-content:space-between;gap:16px;position:relative;border:0;background:none;min-height:0}
 body.nova .section-heading h2{font-family:var(--mono);font-size:clamp(41px,6.1vw,94px);line-height:.99;font-weight:700;letter-spacing:-.075em;color:var(--text);margin:0!important;padding:0;max-width:1050px}
@@ -189,8 +189,8 @@ body.nova .nova-footer{text-align:center;padding:45px 20px 60px;border-top:1px s
 body.nova .nova-footer a{color:var(--accent2)}
 /* Small desktop / tablet */
 @media(max-width:1200px){body.nova .site-header{gap:16px}.site-header .side-nav{gap:15px}.site-header .side-nav>.nav-link{font-size:11px}body.nova .project-card:nth-child(n){grid-column:span 6;min-height:290px}body.nova #courses .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.nova #about>.card{grid-template-columns:1fr;gap:34px}}
-@media(max-width:940px){body.nova .site-header{height:70px}.site-header .side-nav{display:none;position:absolute;left:18px;right:18px;top:80px;background:#161d30;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);max-height:75vh;overflow:auto;flex-direction:column;align-items:stretch;gap:0}.site-header.nav-open .side-nav{display:flex}.site-header .side-nav>.nav-link{font-size:13px;padding:12px!important;border-bottom:1px solid var(--border)!important}.mobile-nav-toggle{display:inline-flex}.nav-more .nav-dropdown{position:static;box-shadow:none;border-color:var(--border);margin-top:8px}.header-cta{display:none}body.nova #home{grid-template-columns:1fr 320px;gap:25px}body.nova #home .hero-content h2{font-size:clamp(53px,8vw,85px)}body.nova #home .portrait-card{min-height:360px;height:420px}body.nova .timeline{grid-template-columns:1fr}body.nova .timeline-card{padding-top:58px}body.nova .timeline-marker{top:22px}body.nova .timeline-card:before{top:27px}body.nova #skills .skills-catalog{grid-template-columns:1fr!important}}
-@media(max-width:700px){html{scroll-padding-top:70px}body.nova main.content>.section{padding:73px 22px!important}body.nova #home{padding-top:123px!important;padding-bottom:135px!important;min-height:100vh!important;grid-template-columns:1fr!important}body.nova #home .hero-content h2{font-size:clamp(45px,10vw,72px);letter-spacing:-.085em}html[lang="fa"] body.nova #home .hero-content h2{font-size:clamp(35px,8.6vw,57px)}body.nova #home .hero-content h3{font-size:18px}body.nova .hero-portrait{margin:0 auto;width:min(76%,340px);min-height:0}body.nova .portrait-card{height:300px!important;min-height:0!important;border-radius:200px 200px 25px 25px}body.nova .hero-profile-links{display:none}body.nova .section-heading h2{font-size:clamp(42px,9vw,68px)}body.nova #about .about-grid{grid-template-columns:1fr}body.nova .project-card:nth-child(n){grid-column:span 12;min-height:255px}body.nova #courses .cards{grid-template-columns:1fr!important}body.nova #lifestyle .lifestyle-card{columns:1}body.nova #publication .publication-card{grid-template-columns:1fr}body.nova .contact-grid{grid-template-columns:1fr}body.nova .contact-card{min-height:120px}body.nova .course-tools{align-items:stretch;flex-direction:column}body.nova .course-search{width:100%}body.nova .site-header{padding:0 17px;gap:7px}.site-header-end{gap:8px}.site-brand{font-size:23px}}
+@media(max-width:940px){:root{--header-height:70px}body.nova .site-header{height:var(--header-height)}.site-header .side-nav{display:none;position:absolute;left:18px;right:18px;top:80px;background:#161d30;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);max-height:75vh;overflow:auto;flex-direction:column;align-items:stretch;gap:0}.site-header.nav-open .side-nav{display:flex}.site-header .side-nav>.nav-link{font-size:13px;padding:12px!important;border-bottom:1px solid var(--border)!important}.mobile-nav-toggle{display:inline-flex}.nav-more .nav-dropdown{position:static;box-shadow:none;border-color:var(--border);margin-top:8px}.header-cta{display:none}body.nova #home{grid-template-columns:1fr 320px;gap:25px}body.nova #home .hero-content h2{font-size:clamp(53px,8vw,85px)}body.nova #home .portrait-card{min-height:360px;height:420px}body.nova .timeline{grid-template-columns:1fr}body.nova .timeline-card{padding-top:58px}body.nova .timeline-marker{top:22px}body.nova .timeline-card:before{top:27px}body.nova #skills .skills-catalog{grid-template-columns:1fr!important}}
+@media(max-width:700px){body.nova main.content>.section{padding:73px 22px!important}body.nova #home{padding-top:123px!important;padding-bottom:135px!important;min-height:100vh!important;grid-template-columns:1fr!important}body.nova #home .hero-content h2{font-size:clamp(45px,10vw,72px);letter-spacing:-.085em}html[lang="fa"] body.nova #home .hero-content h2{font-size:clamp(35px,8.6vw,57px)}body.nova #home .hero-content h3{font-size:18px}body.nova .hero-portrait{margin:0 auto;width:min(76%,340px);min-height:0}body.nova .portrait-card{height:300px!important;min-height:0!important;border-radius:200px 200px 25px 25px}body.nova .hero-profile-links{display:none}body.nova .section-heading h2{font-size:clamp(42px,9vw,68px)}body.nova #about .about-grid{grid-template-columns:1fr}body.nova .project-card:nth-child(n){grid-column:span 12;min-height:255px}body.nova #courses .cards{grid-template-columns:1fr!important}body.nova #lifestyle .lifestyle-card{columns:1}body.nova #publication .publication-card{grid-template-columns:1fr}body.nova .contact-grid{grid-template-columns:1fr}body.nova .contact-card{min-height:120px}body.nova .course-tools{align-items:stretch;flex-direction:column}body.nova .course-search{width:100%}body.nova .site-header{padding:0 17px;gap:7px}.site-header-end{gap:8px}.site-brand{font-size:23px}}
 @media(max-width:390px){body.nova .section-heading h2{font-size:38px}body.nova #home .hero-content h2{font-size:42px}body.nova .project-card{padding:25px!important}body.nova .skill-category-card{padding:23px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}#hero-mesh{display:none}}
 /* Portrait card labels use the original name and specialty text verbatim. */
@@ -221,3 +221,21 @@ html[lang="fa"] body.nova .meta{font-size:clamp(13px,1.06vw,15px);font-weight:50
 html[lang="fa"] body.nova #courses .courses-intro-content h3{font-family:'Vazir','Vazirmatn',Tahoma,sans-serif!important}
 html[lang="fa"] body.nova .section-heading:after{font-family:system-ui,sans-serif!important}
 @media(prefers-reduced-motion:reduce){body.nova .section-heading:after,body.nova #home:after{animation:none!important}}
+
+/* Navigation alignment: one header offset, shared by both languages. */
+body.nova main.content>#donations{min-height:calc(100vh - var(--header-height))!important;min-height:calc(100svh - var(--header-height))!important}
+.site-header .nav-more.has-active>summary{color:var(--accent2)}
+@media(max-width:940px){
+  .site-header .nav-more{display:block;width:100%;min-width:0}
+  body.nova .site-header .side-nav>.nav-link{font-size:13px;line-height:1.2}
+  body.nova .site-header .nav-more>summary{
+    display:flex!important;width:100%;justify-content:flex-start!important;
+    align-items:center!important;gap:16px!important;padding:12px!important;
+    font-size:13px!important;line-height:1.2!important;font-weight:600!important;
+    min-height:0;border-bottom:1px solid var(--border);
+  }
+  .site-header .nav-more[open]>summary .nav-more-label{
+    background:#262a43;border-radius:4px;box-shadow:0 0 0 4px #262a43;color:#fff;
+  }
+  .site-header .nav-more .nav-dropdown{width:100%;min-width:0}
+}

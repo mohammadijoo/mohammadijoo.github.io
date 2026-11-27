@@ -51,7 +51,7 @@
     const header=make('header','site-header');header.id='novaHeader';
     const brand=make('a','site-brand');brand.href='#home'; brand.innerHTML='AM<span class="brand-dot">.</span><small>PORTFOLIO</small>';brand.setAttribute('aria-label',fa?'بازگشت به خانه':'Back to home');header.append(brand);
     const linkNodes=$$('a.nav-link',nav);
-    const menu=make('details','nav-more');const summary=make('summary','',fa?'بیشتر':'Explore');menu.append(summary);
+    const menu=make('details','nav-more');const summary=make('summary','');summary.append(make('span','nav-more-label',fa?'بیشتر':'Explore'));menu.append(summary);
     const dropdown=make('div','nav-dropdown');
     linkNodes.forEach((link,i)=>{if(i>=6)dropdown.append(link);});
     menu.append(dropdown);
@@ -93,11 +93,25 @@
     const sections=$$('main.content > section[id]');
     const symbols={about:'✦',experience:'✳',projects:'✧',skills:'❈',education:'✺',publication:'◈',lifestyle:'✻',courses:'✸',contact:'◇',donations:'✴'};
     sections.forEach(section=>{const heading=$('.section-heading',section);if(heading){delete heading.dataset.index;heading.dataset.glyph=symbols[section.id]||'✦';}});
+    const links=$('.side-nav a[href^="#"]');
+    const navSections=links.map(link=>doc.getElementById(link.hash.slice(1))).filter(Boolean);
+    const more=$('.nav-more');
     let raf=false;
     const update=()=>{
-      const y=window.scrollY+Math.max(170,window.innerHeight*.26);let target='home';
-      for(const section of sections){if(section.offsetTop<=y)target=section.id}
-      $$('.side-nav a[href^="#"]').forEach(link=>{link.classList.toggle('active',link.getAttribute('href')==='#'+target)});
+      // Match the actual fixed-header edge, not a percentage of the viewport.
+      const boundary=($('#novaHeader')?.getBoundingClientRect().bottom||0)+2;
+      let target='home';
+      for(const section of navSections){
+        if(section.getBoundingClientRect().top<=boundary)target=section.id;
+      }
+      const atBottom=window.scrollY>0&&window.scrollY+window.innerHeight>=doc.documentElement.scrollHeight-2;
+      if(atBottom&&navSections.length)target=navSections[navSections.length-1].id;
+      for(const link of links){
+        const active=link.hash==='#'+target;
+        link.classList.toggle('active',active);
+        if(active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+      }
+      if(more)more.classList.toggle('has-active',!!$('.nav-dropdown a.active',more));
       const toTop=$('#backToTop');if(toTop)toTop.classList.toggle('visible',window.scrollY>600);
       raf=false;
     };
@@ -147,7 +161,7 @@
       renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.5));
       renderer.outputColorSpace=THREE.SRGBColorSpace;
       const scene=new THREE.Scene();const camera=new THREE.PerspectiveCamera(43,1,.1,100);camera.position.z=9;
-      const group=new THREE.Group();scene.add(group);group.position.set(2,0,0);
+      const group=new THREE.Group();scene.add(group);group.position.set(fa?2:-2,0,0);
       // Deconstructed wireframe geometry: a mathematical orbit, not a stock background video.
       const material=new THREE.MeshBasicMaterial({color:0xa68cff,wireframe:true,transparent:true,opacity:.34});
       const poly=new THREE.Mesh(new THREE.IcosahedronGeometry(2.25,2),material);group.add(poly);
@@ -163,7 +177,7 @@
       let tx=0,ty=0,last=0;const timer=new THREE.Clock();
       const size=()=>{const r=hero.getBoundingClientRect();if(r.width===0||r.height===0)return;
         renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();
-        group.position.x=r.width>900?2.25:.7;group.scale.setScalar(r.width>600?1:.7)
+        group.position.x=(fa?1:-1)*(r.width>900?2.25:r.width>700?.7:0);group.scale.setScalar(r.width>600?1:.7)
       };
       const ro='ResizeObserver' in window?new ResizeObserver(size):null;ro?.observe(hero);
       window.addEventListener('resize',size,{passive:true});size();
@@ -189,7 +203,7 @@
       for(let i=0;i<Math.min(90,Math.max(25,Math.round(w/16)));i++)particles.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.2,a:Math.random()*.45+.1})}
     if('ResizeObserver' in window)new ResizeObserver(resize).observe(hero);else window.addEventListener('resize',resize,{passive:true});resize();
     const frame=ms=>{requestAnimationFrame(frame);if(!isVisible()||doc.hidden||ms-last<35)return;last=ms;t+=.009;
-      ctx.clearRect(0,0,w,h);const x=w*(w>900?.76:.5),y=h*.48,r=Math.min(320,w*.28);
+      ctx.clearRect(0,0,w,h);const x=w*(w>900?(fa?.76:.24):w>700?(fa?.6:.4):.5),y=h*.48,r=Math.min(320,w*.28);
       for(let i=0;i<3;i++){ctx.save();ctx.translate(x,y);ctx.rotate(t*(i%2?1:-1)*.15+i*.32);
         ctx.beginPath();ctx.ellipse(0,0,r*(.75+i*.2),r*(.28+i*.11),-.4,0,Math.PI*2);ctx.lineWidth=.9;
         ctx.strokeStyle=i===1?'rgba(103,232,223,.24)':'rgba(166,140,255,.2)';ctx.stroke();ctx.restore();}
@@ -203,7 +217,7 @@
     addOriginallyRenderedEnglishProjects();buildNavigation();sectionIndex();courseSearch();skillBars();heroParticles();
     const top=$('#backToTop');if(top){top.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduceMotion?'instant':'smooth'}))}
     const skip=make('a','nova-skip',fa?'رفتن به محتوای اصلی':'Skip to main content');skip.href='#about';doc.body.prepend(skip);
-    if(window.location.hash){setTimeout(()=>{const id=decodeURIComponent(window.location.hash.slice(1));doc.getElementById(id)?.scrollIntoView()},25)}
+    if(window.location.hash){setTimeout(()=>{const id=decodeURIComponent(window.location.hash.slice(1));doc.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'})},25)}
   }
   if(doc.readyState==='loading')doc.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
