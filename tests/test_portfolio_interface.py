@@ -53,3 +53,38 @@ class PortfolioInterfaceTests(unittest.TestCase):
             box = summary.bounding_box()
             self.assertAlmostEqual(first["x"], box["x"], delta=2)
             self.assertAlmostEqual(first["width"], box["width"], delta=2)
+
+    def test_navigation_initialization_does_not_disable_hero(self):
+        # Block CDN imports via the inherited fixture. The Canvas fallback
+        # must still start, and navigation must not throw a startup error.
+        self.page.emulate_media(reduced_motion="no-preference")
+        self.page.set_viewport_size({"width": 1440, "height": 900})
+        for path in ("index.html", "index-fa.html"):
+            errors = []
+            def record(error):
+                errors.append(str(error))
+            self.page.on("pageerror", record)
+            try:
+                self.page.goto(self.origin + "/" + path, wait_until="domcontentloaded")
+                expect(self.page.locator('.side-nav a[href="#home"]')).to_have_attribute(
+                    "aria-current", "location")
+                canvas = self.page.locator("#hero-mesh")
+                expect(canvas).to_be_visible()
+                self.page.wait_for_function("""() => {
+                    const canvas = document.querySelector('#hero-mesh');
+                    if (!canvas || !canvas.width || !canvas.height) return false;
+                    const ctx = canvas.getContext('2d');
+                    if (!ctx) return false;
+                    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                    for (let i = 3; i < pixels.length; i += 4) {
+                        if (pixels[i] > 0) return true;
+                    }
+                    return false;
+                }""")
+                self.page.locator('.side-nav a[href="#about"]').click()
+                expect(self.page.locator('.side-nav a[href="#about"]')).to_have_attribute(
+                    "aria-current", "location")
+                expect(self.page.locator(".side-nav a.active")).to_have_count(1)
+                self.assertEqual(errors, [])
+            finally:
+                self.page.remove_listener("pageerror", record)

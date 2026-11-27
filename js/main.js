@@ -93,7 +93,7 @@
     const sections=$$('main.content > section[id]');
     const symbols={about:'✦',experience:'✳',projects:'✧',skills:'❈',education:'✺',publication:'◈',lifestyle:'✻',courses:'✸',contact:'◇',donations:'✴'};
     sections.forEach(section=>{const heading=$('.section-heading',section);if(heading){delete heading.dataset.index;heading.dataset.glyph=symbols[section.id]||'✦';}});
-    const links=$('.side-nav a[href^="#"]');
+    const links=Array.from(doc.querySelectorAll('.side-nav a[href^="#"]'));
     const navSections=links.map(link=>doc.getElementById(link.hash.slice(1))).filter(Boolean);
     const more=$('.nav-more');
     let raf=false;
