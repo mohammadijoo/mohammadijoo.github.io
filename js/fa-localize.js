@@ -168,11 +168,7 @@
 
     /* Dynamic project enhancements from js/main.js */
     "CaaT Academy": "آکادمی CaaT",
-    "DevOps Academy": "آکادمی DevOps",
-    "Big Data Academy": "آکادمی Big Data",
     "Free browser-native academy for control engineering, automation, and robotics, with structured courses, hands-on lessons, simulations, practical code, and engineering-focused learning paths.": "آکادمی رایگان و مبتنی بر مرورگر برای مهندسی کنترل، اتوماسیون و رباتیک، شامل دوره‌های ساختاریافته، درس‌های عملی، شبیه‌سازی‌ها، کدهای کاربردی و مسیرهای یادگیری مهندسی‌محور.",
-    "Structured DevOps learning academy covering the delivery stack from Linux, Git, testing, and CI/CD through containers, Kubernetes, infrastructure automation, security, observability, and cloud platforms.": "آکادمی ساختاریافته DevOps که زنجیره تحویل را از Linux، Git، تست و CI/CD تا کانتینرها، Kubernetes، اتوماسیون زیرساخت، امنیت، مشاهده‌پذیری و پلتفرم‌های ابری پوشش می‌دهد.",
-    "Comprehensive data engineering academy covering relational and NoSQL databases, distributed systems, Hadoop and Spark, streaming, orchestration, lakehouse technologies, cloud data platforms, and analytics.": "آکادمی جامع مهندسی داده شامل پایگاه‌های داده رابطه‌ای و NoSQL، سیستم‌های توزیع‌شده، Hadoop و Spark، پردازش جریانی، ارکستراسیون، فناوری‌های Lakehouse، پلتفرم‌های داده ابری و تحلیل داده.",
     "Open Academy": "ورود به آکادمی",
     "View Repository": "مشاهده مخزن",
     "Unified 3D simulation project for a 3-DOF RRR robotic manipulator implemented in 9 programming languages. It demonstrates forward and inverse kinematics, interactive 3D visualization, robotics mathematics, and comparable implementation patterns across multiple programming ecosystems.": "پروژه یکپارچه شبیه‌سازی سه‌بعدی برای بازوی رباتیک RRR سه‌درجه‌آزادی که در 9 زبان برنامه‌نویسی پیاده‌سازی شده است. این پروژه سینماتیک مستقیم و معکوس، بصری‌سازی تعاملی سه‌بعدی، ریاضیات رباتیک و الگوهای پیاده‌سازی قابل‌مقایسه در چند اکوسیستم برنامه‌نویسی را نمایش می‌دهد.",

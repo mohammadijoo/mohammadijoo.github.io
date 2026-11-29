@@ -17,8 +17,6 @@
        Retain the same cards, wording and URLs when replacing that script. */
     const academies = [
       ['🤖','CaaT Academy','Free browser-native academy for control engineering, automation, and robotics, with structured courses, hands-on lessons, simulations, practical code, and engineering-focused learning paths.','https://mohammadijoo.github.io/CaaT_Academy'],
-      ['♾️','DevOps Academy','Structured DevOps learning academy covering the delivery stack from Linux, Git, testing, and CI/CD through containers, Kubernetes, infrastructure automation, security, observability, and cloud platforms.','https://mohammadijoo.github.io/DevOps_Academy'],
-      ['🗄️','Big Data Academy','Comprehensive data engineering academy covering relational and NoSQL databases, distributed systems, Hadoop and Spark, streaming, orchestration, lakehouse technologies, cloud data platforms, and analytics.','https://mohammadijoo.github.io/Big_Data_Academy']
     ];
     if (!grid.querySelector('[data-academy-project]')) {
       const frag = doc.createDocumentFragment();

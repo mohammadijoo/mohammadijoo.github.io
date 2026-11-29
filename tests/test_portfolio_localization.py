@@ -56,7 +56,7 @@ class PortfolioLocalizationTests(unittest.TestCase):
         expect(page.locator("a.resume-link")).to_have_attribute(
             "href", "files/CV_Abolfazl_Mohammadijoo_FA.pdf"
         )
-        expect(page.locator("[data-academy-project]")).to_have_count(3)
+        expect(page.locator("[data-academy-project]")).to_have_count(1)
         expect(page.locator("[data-academy-project]").first.locator("p")).to_contain_text(
             re.compile(r"[\u0600-\u06ff]")
         )
@@ -106,12 +106,12 @@ class PortfolioLocalizationTests(unittest.TestCase):
         expect(self.page.locator("html")).to_have_class(re.compile("portfolio-interactive"))
         self.assert_persian_content(self.page)
         self.page.evaluate("window.initializePortfolio()")
-        expect(self.page.locator("[data-academy-project]")).to_have_count(3)
+        expect(self.page.locator("[data-academy-project]")).to_have_count(1)
 
     def test_english_page_is_unchanged(self):
         self.page.goto(self.origin + "/index.html", wait_until="domcontentloaded")
         expect(self.page.locator('a.nav-link[href="#home"]')).to_have_text("Home")
-        expect(self.page.locator("[data-academy-project]")).to_have_count(3)
+        expect(self.page.locator("[data-academy-project]")).to_have_count(1)
         expect(self.page.locator('.language-flag.active')).to_have_text("EN")
         expect(self.page.locator("a.resume-link")).to_have_attribute(
             "href", "files/CV_Abolfazl_Mohammadijoo.pdf"
